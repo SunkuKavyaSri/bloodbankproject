@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Blood Stock</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="text-center">Update Blood Stock</h2>
+
+    <form method="post" class="mt-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Blood Group</label>
+            <input type="text" class="form-control" value="{{ stock.blood_group }}" readonly>
+        </div>
+        <div class="mb-3">
+            <label>Units</label>
+            <input type="number" name="units" class="form-control" value="{{ stock.units }}" required>
+        </div>
+        <button type="submit" class="btn btn-danger w-100">Update Stock</button>
+    </form>
+
+    <p class="text-center mt-3">
+        <a href="{% url 'home' %}">Back to Home</a>
+    </p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
